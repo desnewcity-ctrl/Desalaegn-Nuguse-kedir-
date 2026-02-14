@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ደሳለኝ ንጉሤ | የጥበብ መንገደኛ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark-gold: #aa8c2c;
+            --dark: #0a0a0a;
+            --gray: #1a1a1a;
+            --cream: #f4f1ea;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Abyssinica SIL', serif;
+            background-color: var(--dark);
+            color: var(--cream);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* ------------------ Background Animation ------------------ */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #0a0a0a 100%);
+            z-index: -1;
+        }
+
+        /* ------------------ Header / Hero ------------------ */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.6), var(--dark)),
+                        url('https://images.unsplash.com/photo-1465922159548-d4e51fcd4447?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(3rem, 10vw, 6rem);
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            max-width: 800px;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeIn 2s forwards 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ------------------ Navigation ------------------ */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            text-align: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--gold);
+        }
+
+        nav a {
+            color: var(--cream);
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.4s;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+            text-shadow: 0 0 10px var(--gold);
+        }
+
+        /* ------------------ Sections ------------------ */
+        section {
+            padding: 100px 15%;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .section-img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border: 1px solid var(--glass);
+            transition: 0.5s;
+        }
+
+        .section-img:hover {
+            transform: scale(1.02);
+            border-color: var(--gold);
+        }
+
+        /* ------------------ Cards ------------------ */
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .history-card {
+            background: var(--glass);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .history-card:hover {
+            background: rgba(212, 175, 55, 0.05);
+            border-color: var(--gold);
+            transform: translateY(-10px);
+        }
+
+        .history-card h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        /* ------------------ Quote ------------------ */
+        .quote-box {
+            background: linear-gradient(45deg, var(--gray), var(--dark));
+            padding: 80px 20px;
+            text-align: center;
+            border-top: 1px solid var(--gold);
+            border-bottom: 1px solid var(--gold);
+            margin: 100px 0;
+        }
+
+        .quote-box p {
+            font-size: 2.5rem;
+            color: var(--gold);
+            font-style: italic;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /* ------------------ Buttons ------------------ */
+        .btn-gold {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 40px;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: 0.4s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-gold:hover {
+            background: var(--gold);
+            color: var(--dark);
+            box-shadow: 0 0 20px var(--gold);
+        }
+
+        footer {
+            text-align: center;
+            padding: 80px;
+            background: #050505;
+            color: var(--dark-gold);
+            border-top: 1px solid var(--gold);
+        }
+
+        /* Scroll Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0; left: 0; width: 0%; height: 4px;
+            background: var(--gold);
+            z-index: 2000;
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 60px 5%; }
+            .hero-title { font-size: 3rem; }
+            .section-img { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="myBar"></div>
+
+    <header>
+        <h1 class="hero-title" data-aos="zoom-in">ደሳለኝ ንጉሤ</h1>
+        <p class="hero-subtitle">"በወጣትነት አካል ውስጥ የሰማንያ ዓመት ጥበብን የሰነቀው መንገደኛ"</p>
+        <a href="#about" class="btn-gold" data-aos="fade-up">ጉዞውን ጀምር</a>
+    </header>
+
+    <nav>
+        <a href="#about">መባቻ</a>
+        <a href="#wisdom">ጥበብ</a>
+        <a href="#history">ታሪክ</a>
+        <a href="#spirit">መንፈስ</a>
+    </nav>
+
+    <section id="about">
+        <h2 data-aos="fade-right">፩. የሕይወት መባቻ፦ በአርሲ ምድር</h2>
+        <img src="http://googleusercontent.com/image_collection/image_retrieval/11499973600976527995_1" class="section-img" data-aos="fade-up">
+        <p data-aos="fade-up">የሕይወቴ መጀመሪያ በአርሲ ምድር ቢሆንም፣ የእድገትና የማንነቴ መቅረጫ ግን የሻሸመኔ አውራ ጎዳናዎች ናቸው። ሻሸመኔ ለኔ ከተማ ብቻ አይደለችም፤ የብዙ ባሕሎች፣ የብዙ እምነቶችና የብዙ እይታዎች መገናኛ እንጂ።</p>
+    </section>
+
+    <section id="wisdom">
+        <h2 data-aos="fade-left">፪. የጥበብ ጥማት፦ ቅዱሳት መጻሕፍት</h2>
+        <img src="http://googleusercontent.com/image_collection/image_retrieval/17749383800728626050_2" class="section-img" data-aos="zoom-in">
+        <p data-aos="fade-up">ገና በለጋ ዕድሜዬ፣ እኩዮቼ በጨዋታ ዓለም ውስጥ ሳሉ፣ እኔ ግን የቅዱሳት መጻሕፍትን ገጾች እገልጥ ነበር። በዚያ የንጽሕና ዘመን መጻሕፍቱ ውስጥ ያገኘኋቸው የነቢያት ታሪኮች ለዛሬው ማንነቴ ትልቁን መሠረት ጥለዋል።</p>
+    </section>
+
+    <div class="quote-box" data-aos="flip-up">
+        <p>"ሕይወት ከምናያት በላይ ጥልቅ ናት"</p>
+    </div>
+
+    <section id="history">
+        <h2 data-aos="fade-up">፫. የታሪክ አዳኝ</h2>
+        <div class="history-grid">
+            <div class="history-card" data-aos="fade-up" data-aos-delay="100">
+                <h3>ጥንታዊቷ ሮም</h3>
+                <p>የጥንታዊቷ ሮም ታላቅነት፣ ሥልጣኔዋ፣ ውድቀቷና ያሳለፈቻቸው የሥልጣን ሽኩቻዎች ለኔ ትልቅ ትምህርት ቤት ናቸው። የሰው ልጅ ስልጣኔ እንዴት እንደሚገነባና እንዴት እንደሚፈርስ በሮም ታሪክ ውስጥ አጥንቻለሁ።</p>
+            </div>
+            <div class="history-card" data-aos="fade-up" data-aos-delay="300">
+                <h3>ዘመናዊቷ አሜሪካ</h3>
+                <p>የዘመናዊቷ አሜሪካን የኃያልነት ጉዞ፣ ከባዶ ተነሥታ ዓለምን እስከመቆጣጠር የደረሰችበትን ጥበብ በጥልቀት እመለከተዋለሁ። ይህ ጉዞ ለግል ህይወት ስኬትም ትልቅ ፍንጭ ይሰጣል።</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="spirit">
+        <h2 data-aos="zoom-out">፬. የሰማንያ ዓመቱ አዛውንት መንፈስ</h2>
+        <img src="http://googleusercontent.com/image_collection/image_retrieval/10539685530656369268_2" class="section-img" data-aos="fade-up">
+        <p data-aos="fade-up" style="text-align: center; font-size: 1.2rem;">
+            ብዙዎች በሃያዎቹ ዕድሜ ውስጥ ያለ ወጣት አድርገው ቢመለከቱኝም፣ እኔ ግን በውስጤ የምሸከመው የሰማንያ ዓመት ሽማግሌ የሚያህል የሕይወት ልምድና ምልከታ ነው። 
+            ከኅብረተሰቡ ወጣ ያለ አመለካከት መያዜ፣ ብዙ ጊዜ ብቻዬን እንድቆም ቢያደርገኝም፣ ያ ብቸኝነት ግን ከታላላቅ የጥበብ ሰዎች ጋር በሐሳብ እንድገናኝ ረድቶኛል።
+        </p>
+    </section>
+
+    <footer>
+        <p data-aos="fade-up">&copy; 2026 ደሳለኝ ንጉሤ | የታሪክ አዳኝ እና የጥበብ መንገደኛ</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Animations
+        AOS.init({
+            duration: 1200,
+            once: false,
+        });
+
+        // Scroll Progress Bar Logic
+        window.onscroll = function() {myFunction()};
+        function myFunction() {
+            var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            var scrolled = (winScroll / height) * 100;
+            document.getElementById("myBar").style.width = scrolled + "%";
+        }
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ደሳለኝ ንጉሤ | የጥበብ መንገደኛ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark-gold: #aa8c2c;
+            --dark: #0a0a0a;
+            --gray: #1a1a1a;
+            --cream: #f4f1ea;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Abyssinica SIL', serif;
+            background-color: var(--dark);
+            color: var(--cream);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* ------------------ Audio Player Style ------------------ */
+        .audio-player {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 2000;
+            background: rgba(20, 20, 20, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .audio-player button {
+            background: none;
+            border: none;
+            color: var(--gold);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+
+        .audio-player span { font-size: 0.8rem; letter-spacing: 1px; }
+
+        /* ------------------ Profile Section ------------------ */
+        .profile-container {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 4px solid var(--gold);
+            object-fit: cover;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            margin-bottom: 20px;
+            transition: 0.5s;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.5);
+        }
+
+        /* ------------------ Existing Styles ------------------ */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.7), var(--dark)),
+                        url('https://images.unsplash.com/photo-1465922159548-d4e51fcd4447?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .hero-title { font-family: 'Cinzel', serif; font-size: clamp(3rem, 10vw, 6rem); color: var(--gold); }
+
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            text-align: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--gold);
+        }
+
+        nav a {
+            color: var(--cream);
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: 0.4s;
+        }
+
+        nav a:hover { color: var(--gold); }
+
+        section { padding: 100px 15%; max-width: 1400px; margin: auto; }
+
+        .section-img {
+            width: 100%; height: 500px; object-fit: cover;
+            border-radius: 15px; border: 1px solid var(--glass);
+        }
+
+        .history-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+        .history-card {
+            background: var(--glass); padding: 30px; border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.1); transition: 0.4s;
+        }
+
+        .history-card:hover { border-color: var(--gold); transform: translateY(-10px); }
+
+        .quote-box {
+            background: linear-gradient(45deg, var(--gray), var(--dark));
+            padding: 80px 20px; text-align: center; border-top: 1px solid var(--gold);
+        }
+
+        .progress-bar {
+            position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+            background: var(--gold); z-index: 2000;
+        }
+
+        footer { text-align: center; padding: 60px; background: #050505; color: var(--dark-gold); }
+
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="myBar"></div>
+
+    <div class="audio-player">
+        <button id="playBtn"><i class="fas fa-play"></i></button>
+        <span>የነፍስ ዜማ</span>
+        <audio id="bgMusic" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <header>
+        <div class="profile-container" data-aos="zoom-in">
+            <img src="https://via.placeholder.com/200x200?text=Dessalegn" alt="ደሳለኝ ንጉሤ" class="profile-img">
+        </div>
+        <h1 class="hero-title" data-aos="fade-up">ደሳለኝ ንጉሤ</h1>
+        <p style="font-style: italic; opacity: 0.8;" data-aos="fade-up" data-aos-delay="200">"የጥበብ መንገደኛ እና የታሪክ አዳኝ"</p>
+    </header>
+
+    <nav>
+        <a href="#about">መባቻ</a>
+        <a href="#wisdom">ጥበብ</a>
+        <a href="#history">ታሪክ</a>
+        <a href="#spirit">መንፈስ</a>
+    </nav>
+
+    <section id="about">
+        <h2 style="color:var(--gold); margin-bottom: 20px;" data-aos="fade-right">፩. መባቻ</h2>
+        <img src="http://googleusercontent.com/image_collection/image_retrieval/11499973600976527995_1" class="section-img" data-aos="fade-up">
+        <p data-aos="fade-up">የሕይወቴ መጀመሪያ በአርሲ ምድር ቢሆንም፣ የእድገትና የማንነቴ መቅረጫ ግን የሻሸመኔ አውራ ጎዳናዎች ናቸው።</p>
+    </section>
+
+    <section id="wisdom">
+        <h2 style="color:var(--gold); margin-bottom: 20px;" data-aos="fade-left">፪. የጥበብ ጥማት</h2>
+        <img src="http://googleusercontent.com/image_collection/image_retrieval/17749383800728626050_2" class="section-img" data-aos="zoom-in">
+        <p data-aos="fade-up">ገና በለጋ ዕድሜዬ የቅዱሳት መጻሕፍትን ገጾች እገልጥ ነበር።</p>
+    </section>
+
+    <div class="quote-box" data-aos="flip-up">
+        <p style="font-size: 2rem; color: var(--gold);">"ሕይወት ከምናያት በላይ ጥልቅ ናት"</p>
+    </div>
+
+    <section id="history">
+        <h2 style="color:var(--gold); margin-bottom: 40px; text-align: center;">፫. የታሪክ አዳኝ</h2>
+        <div class="history-grid">
+            <div class="history-card" data-aos="fade-up">
+                <h3 style="color: var(--gold);">ጥንታዊቷ ሮም</h3>
+                <p>ታላቅነቷ፣ ሥልጣኔዋ፣ ውድቀቷና ያሳለፈቻቸው የሥልጣን ሽኩቻዎች ለኔ ትልቅ ትምህርት ቤት ናቸው።</p>
+            </div>
+            <div class="history-card" data-aos="fade-up" data-aos-delay="200">
+                <h3 style="color: var(--gold);">ዘመናዊቷ አሜሪካ</h3>
+                <p>ከባዶ ተነሥታ ዓለምን እስከመቆጣጠር የደረሰችበትን ጥበብ እንደ አንድ ደራሲ በጥልቀት እመለከተዋለሁ።</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="spirit">
+        <h2 style="color:var(--gold); margin-bottom: 20px;" data-aos="zoom-out">፬. የሰማንያ ዓመቱ አዛውንት መንፈስ</h2>
+        <p data-aos="fade-up">እኔ በውስጤ የምሸከመው የሰማንያ ዓመት ሽማግሌ የሚያህል የሕይወት ልምድና ምልከታ ነው።</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 ደሳለኝ ንጉሤ | የጥበብ ፍለጋ ውጤት።</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1200 });
+
+        // Audio Toggle Logic
+        const audio = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playBtn');
+        let isPlaying = false;
+
+        playBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                audio.pause();
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+            } else {
+                audio.play();
+                playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        // Progress Bar
+        window.onscroll = function() {
+            var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            var scrolled = (winScroll / height) * 100;
+            document.getElementById("myBar").style.width = scrolled + "%";
+        };
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ደሳለኝ ንጉሤ | የጥበብ መንገደኛ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #0a0a0a;
+            --gray: #1a1a1a;
+            --cream: #f4f1ea;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Abyssinica SIL', serif; background-color: var(--dark); color: var(--cream); scroll-behavior: smooth; }
+
+        /* Navigation */
+        nav { position: sticky; top: 0; background: rgba(10, 10, 10, 0.9); backdrop-filter: blur(10px); padding: 15px 0; text-align: center; z-index: 1000; border-bottom: 1px solid var(--gold); }
+        nav a { color: var(--cream); text-decoration: none; margin: 0 15px; font-weight: bold; font-size: 0.9rem; transition: 0.3s; }
+        nav a:hover { color: var(--gold); }
+
+        /* Contact Section */
+        .contact-section { padding: 100px 15%; background: var(--gray); }
+        .contact-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; }
+        
+        .contact-form { display: flex; flex-direction: column; gap: 15px; }
+        .contact-form input, .contact-form textarea {
+            background: var(--dark); border: 1px solid var(--gold); padding: 15px; color: white; border-radius: 5px; font-family: inherit;
+        }
+        .submit-btn {
+            background: var(--gold); color: var(--dark); border: none; padding: 15px; font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+        .submit-btn:hover { background: white; transform: scale(1.02); }
+
+        /* Social Links */
+        .social-links { display: flex; gap: 20px; font-size: 1.5rem; margin-top: 20px; }
+        .social-links a { color: var(--gold); transition: 0.3s; }
+        .social-links a:hover { color: white; transform: translateY(-5px); }
+
+        /* Footer */
+        footer { text-align: center; padding: 40px; border-top: 1px solid var(--gold); margin-top: 50px; }
+        
+        /* Audio Player (From previous version) */
+        .audio-player { position: fixed; bottom: 20px; left: 20px; z-index: 2000; background: rgba(20, 20, 20, 0.8); padding: 10px 20px; border-radius: 50px; border: 1px solid var(--gold); display: flex; align-items: center; gap: 10px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#about">መባቻ</a>
+        <a href="#history">ታሪክ</a>
+        <a href="#spirit">መንፈስ</a>
+        <a href="#contact">እውቂያ</a>
+    </nav>
+
+    <section id="contact" class="contact-section">
+        <h2 data-aos="fade-up" style="color: var(--gold); text-align: center; margin-bottom: 50px;">ያግኙኝ</h2>
+        <div class="contact-container">
+            <div data-aos="fade-right">
+                <h3>የጥበብ ወዳጅ ይሁኑ</h3>
+                <p style="margin: 20px 0; opacity: 0.8;">በማህበራዊ ገጾቼ በመከተል አዳዲስ የታሪክ ትንተናዎችን እና የጥበብ ስራዎችን ያግኙ።</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="contact-form" data-aos="fade-left">
+                <input type="text" placeholder="ስምዎ">
+                <input type="email" placeholder="ኢሜይል">
+                <textarea rows="5" placeholder="መልእክትዎ..."></textarea>
+                <button class="submit-btn">መልእክት ላክ</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 ደሳለኝ ንጉሤ | የጥበብ መንገደኛ</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000 });
+    </script>
+</body>
+</html>
